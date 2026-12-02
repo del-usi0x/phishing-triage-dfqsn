@@ -1,0 +1,23 @@
+title: DNS Query for Phishing Domain dfqsn.com
+id: b2f4d6a8-1c3e-4a5b-9d7f-2e4c6a8b0d1f
+status: experimental
+description: >
+  Detects DNS resolution of dfqsn.com (Sysmon Event ID 22). Catches endpoints that
+  reached the lure even when proxy logs are unavailable.
+references:
+  - phishing-triage-dfqsn/README.md (triage report in this repository, sections 2 and 7)
+author: del-usi0x
+date: 2026-11-22
+tags:
+  - attack.initial_access
+  - attack.t1566.003
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName|contains: 'dfqsn.com'
+  condition: selection
+falsepositives:
+  - Unlikely; the domain has no legitimate business use
+level: high

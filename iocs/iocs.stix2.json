@@ -1,0 +1,743 @@
+{
+  "type": "bundle",
+  "id": "bundle--cb54bc22-1050-4d49-94e0-e900927d0fa1",
+  "objects": [
+    {
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
+      "created": "2017-01-20T00:00:00.000Z",
+      "definition_type": "tlp",
+      "name": "TLP:WHITE",
+      "definition": {
+        "tlp": "white"
+      }
+    },
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "del-usi0x",
+      "identity_class": "individual",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--306823c2-0d18-4506-820a-25c1b67556da",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Phishing URL Triage and IOC Extraction - dfqsn.com (Lidl gift-card lure)",
+      "description": "SOC triage of a credential-harvesting phishing URL delivered by an unsolicited WhatsApp message. dfqsn.com is a newly registered (2026-09-27), Cloudflare-fronted domain registered through West263 International Limited (IANA 1915). The observed lure impersonates Lidl (Romanian variant, 'Christmas gift card worth 2.000 lei') via a fake-survey funnel; public urlscan scans show the same kit rotating brands and languages (Sam's Club; DE/EN/HE/DA). The kit loads its module from the typosquat CDN cdn.jsdelivr.me and beacons to app.clickpoint.top/hm.gif. The credential-exfil endpoint is assembled at runtime and was not recovered by passive triage. Only blockable indicators are included as STIX indicators; Cloudflare edge IPs (188.114.96.8, 188.114.97.8, 188.114.96.3, 188.114.97.3; AS13335) and Cloudflare name servers are shared infrastructure and are deliberately NOT indicators. TLP:CLEAR (expressed with the STIX 2.1 TLP:WHITE marking). Analyst confidence: high.",
+      "report_types": [
+        "threat-report",
+        "indicator",
+        "attack-pattern"
+      ],
+      "published": "2026-11-22T00:00:00Z",
+      "object_refs": [
+        "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+        "indicator--73b77ff1-17a7-46b0-b800-c50f7e1eaa0f",
+        "indicator--86f97634-4afc-4b9a-a90a-09deeac268e4",
+        "indicator--8617f260-913e-4b32-9d94-29e368d9b000",
+        "indicator--1a0e9f85-3f1f-4e45-bf0e-89ce4b19a988",
+        "indicator--94a8640b-871b-4bfd-91df-e46a00103511",
+        "indicator--c222271b-4d9b-4529-b216-3f7eef82884e",
+        "indicator--553ef211-9a3e-4a2f-ae04-c95ce74d451a",
+        "indicator--85b6d4aa-bceb-4ee9-868b-6e722d601b47",
+        "attack-pattern--39d580bb-454e-4070-8504-56206aff0aef",
+        "attack-pattern--587e7898-ed13-4264-abd9-dee0bc09ff71",
+        "attack-pattern--feda27da-b294-41b3-9310-290e857c9689",
+        "attack-pattern--29fba4d3-ae48-487c-bc5f-20928915c7ac",
+        "attack-pattern--4245ce5b-b1fa-46b3-ad9d-b38927f2fb66",
+        "attack-pattern--d0224362-7457-4f81-80c0-2308ced06a67",
+        "attack-pattern--8d0e5253-e11a-4086-ab00-46a92bce25c5",
+        "attack-pattern--b1d119b8-eb69-466c-b594-f83815e9c8a1",
+        "relationship--a9f331e5-63ed-4702-a0b3-5b29bb55b8b4",
+        "relationship--96359a51-2568-4fe6-91bd-f6900424fbf2",
+        "relationship--0b4efc1f-211f-4703-b0b6-45b42114a5a2",
+        "relationship--71516f80-03c2-43d6-9c8e-f47e0e81be0a",
+        "relationship--ff4376c1-8c7d-4b65-8b02-97c4f66adbb1",
+        "relationship--a78c8647-800e-4b66-9827-5eeae38af423",
+        "relationship--1366fae9-ba35-4748-a88a-f0553353df16",
+        "relationship--37b9911b-b319-43e2-9c73-0c0ed1aa3ee7",
+        "relationship--61de8e76-d68d-4452-b0f0-ff4e0e451525",
+        "relationship--8d2755ef-6c22-4e47-9722-151ccfc68406",
+        "relationship--e30e0009-6ee5-4fb7-aac4-0fb1cf630ce5",
+        "relationship--097b4dee-60ae-4c0b-b2a9-3862f83a1f60",
+        "relationship--9ae01ea8-1718-4284-8ca8-9691d45d148f",
+        "relationship--9cb00fea-72e0-4736-a314-85d47895efe3",
+        "relationship--6cf088e2-65e1-471e-b44b-6382862e3da9"
+      ],
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--73b77ff1-17a7-46b0-b800-c50f7e1eaa0f",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Phishing front domain dfqsn.com",
+      "description": "Newly registered (2026-09-27), Cloudflare-fronted credential-harvesting domain serving a Lidl/Sam's Club gift-card lure.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'dfqsn.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 85,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--86f97634-4afc-4b9a-a90a-09deeac268e4",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Lure landing page URL",
+      "description": "Lure URL delivered over WhatsApp; returns a 1,469-byte JS loader.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://dfqsn.com/iffwE5WzC7D/fB1iLjlSyijqMv7duIZv5826c8']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 85,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8617f260-913e-4b32-9d94-29e368d9b000",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Phishing kit bundle app.js",
+      "description": "Vue.js SPA bundle (166 KB) carrying the lure logic and the runtime-assembled credential POST.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://dfqsn.com/static/js/v3/14/app.js']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 85,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1a0e9f85-3f1f-4e45-bf0e-89ce4b19a988",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Phishing kit bundle tools.v2.js",
+      "description": "Helper bundle (4.8 KB) used to inject content and credential logic client-side.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://dfqsn.com/static/js/utils/tools.v2.js']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 85,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--94a8640b-871b-4bfd-91df-e46a00103511",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Typosquat CDN cdn.jsdelivr.me",
+      "description": "Typosquat of cdn.jsdelivr.net serving the kit loader module /static/js/xmas.js (58 KB).",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'cdn.jsdelivr.me']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 85,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--3d7b1f0a-6c42-4a8e-9b5d-2f1c7e8a4d60",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Phishing kit loader module xmas.js (external CDN)",
+      "description": "Kit loader module (58 KB) imported by the lure page from the typosquat CDN cdn.jsdelivr.me; assembles the Vue.js SPA and the runtime credential logic.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://cdn.jsdelivr.me/static/js/xmas.js']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 85,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c222271b-4d9b-4529-b216-3f7eef82884e",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Fake Wix CDN cdnwix.com",
+      "description": "Fake 'Wix' CDN hosting the lure's brand image (.webp).",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'cdnwix.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 50,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--553ef211-9a3e-4a2f-ae04-c95ce74d451a",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Tracking-gif host img.tanmi.net",
+      "description": "Serves the lure's tracking .gif (?ts= parameter). FQDN only; parent domain ownership not established.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'img.tanmi.net']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 50,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--85b6d4aa-bceb-4ee9-868b-6e722d601b47",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Telemetry beacon host app.clickpoint.top",
+      "description": "Attacker telemetry/collection beacon (/hm.gif) mimicking the Baidu analytics hm.gif.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'app.clickpoint.top']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-11-22T00:00:00Z",
+      "confidence": 85,
+      "labels": [
+        "phishing",
+        "credential-harvesting"
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--39d580bb-454e-4070-8504-56206aff0aef",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Acquire Infrastructure: Domains",
+      "description": "Observed in this campaign: Newly registered front domain dfqsn.com (2026-09-27, minimum 1-year term) plus attacker-acquired lookalike/support domains.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "resource-development"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.001",
+          "url": "https://attack.mitre.org/techniques/T1583/001/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--587e7898-ed13-4264-abd9-dee0bc09ff71",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Acquire Infrastructure: Web Services",
+      "description": "Observed in this campaign: Front domain proxied through Cloudflare (AS13335) for free TLS, origin concealment and takedown resistance.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "resource-development"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.006",
+          "url": "https://attack.mitre.org/techniques/T1583/006/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--feda27da-b294-41b3-9310-290e857c9689",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Stage Capabilities: Upload Malware",
+      "description": "Observed in this campaign: Phishing-kit loader module xmas.js staged on the typosquat CDN cdn.jsdelivr.me.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "resource-development"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1608.001",
+          "url": "https://attack.mitre.org/techniques/T1608/001/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--29fba4d3-ae48-487c-bc5f-20928915c7ac",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Phishing: Spearphishing via Service",
+      "description": "Observed in this campaign: Lure link delivered in an unsolicited WhatsApp message.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "initial-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.003",
+          "url": "https://attack.mitre.org/techniques/T1566/003/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--4245ce5b-b1fa-46b3-ad9d-b38927f2fb66",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "User Execution: Malicious Link",
+      "description": "Observed in this campaign: Victim opens the link and is walked through a 4-question survey funnel before the data-collection step.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1204.001",
+          "url": "https://attack.mitre.org/techniques/T1204/001/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d0224362-7457-4f81-80c0-2308ced06a67",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Masquerading",
+      "description": "Observed in this campaign: Typosquat CDN cdn.jsdelivr.me imitating cdn.jsdelivr.net; beacon /hm.gif imitating Baidu analytics.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "stealth"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1036",
+          "url": "https://attack.mitre.org/techniques/T1036/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8d0e5253-e11a-4086-ab00-46a92bce25c5",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Obfuscated Files or Information",
+      "description": "Observed in this campaign: Credential-exfil target assembled at runtime in minified JS (fetch(r.href, ...)); no literal exfil URL in source.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "stealth"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027",
+          "url": "https://attack.mitre.org/techniques/T1027/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--b1d119b8-eb69-466c-b594-f83815e9c8a1",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "name": "Input Capture",
+      "description": "Observed in this campaign: Credential-harvesting data-collection step rendered by the kit's Vue.js SPA.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1056",
+          "url": "https://attack.mitre.org/techniques/T1056/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a9f331e5-63ed-4702-a0b3-5b29bb55b8b4",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--73b77ff1-17a7-46b0-b800-c50f7e1eaa0f",
+      "target_ref": "attack-pattern--39d580bb-454e-4070-8504-56206aff0aef",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--96359a51-2568-4fe6-91bd-f6900424fbf2",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--73b77ff1-17a7-46b0-b800-c50f7e1eaa0f",
+      "target_ref": "attack-pattern--587e7898-ed13-4264-abd9-dee0bc09ff71",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0b4efc1f-211f-4703-b0b6-45b42114a5a2",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--73b77ff1-17a7-46b0-b800-c50f7e1eaa0f",
+      "target_ref": "attack-pattern--29fba4d3-ae48-487c-bc5f-20928915c7ac",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--71516f80-03c2-43d6-9c8e-f47e0e81be0a",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--73b77ff1-17a7-46b0-b800-c50f7e1eaa0f",
+      "target_ref": "attack-pattern--4245ce5b-b1fa-46b3-ad9d-b38927f2fb66",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ff4376c1-8c7d-4b65-8b02-97c4f66adbb1",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--86f97634-4afc-4b9a-a90a-09deeac268e4",
+      "target_ref": "attack-pattern--29fba4d3-ae48-487c-bc5f-20928915c7ac",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a78c8647-800e-4b66-9827-5eeae38af423",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--86f97634-4afc-4b9a-a90a-09deeac268e4",
+      "target_ref": "attack-pattern--4245ce5b-b1fa-46b3-ad9d-b38927f2fb66",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1366fae9-ba35-4748-a88a-f0553353df16",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8617f260-913e-4b32-9d94-29e368d9b000",
+      "target_ref": "attack-pattern--b1d119b8-eb69-466c-b594-f83815e9c8a1",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--37b9911b-b319-43e2-9c73-0c0ed1aa3ee7",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8617f260-913e-4b32-9d94-29e368d9b000",
+      "target_ref": "attack-pattern--8d0e5253-e11a-4086-ab00-46a92bce25c5",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--61de8e76-d68d-4452-b0f0-ff4e0e451525",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1a0e9f85-3f1f-4e45-bf0e-89ce4b19a988",
+      "target_ref": "attack-pattern--b1d119b8-eb69-466c-b594-f83815e9c8a1",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8d2755ef-6c22-4e47-9722-151ccfc68406",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--94a8640b-871b-4bfd-91df-e46a00103511",
+      "target_ref": "attack-pattern--d0224362-7457-4f81-80c0-2308ced06a67",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e30e0009-6ee5-4fb7-aac4-0fb1cf630ce5",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--94a8640b-871b-4bfd-91df-e46a00103511",
+      "target_ref": "attack-pattern--feda27da-b294-41b3-9310-290e857c9689",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--097b4dee-60ae-4c0b-b2a9-3862f83a1f60",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--94a8640b-871b-4bfd-91df-e46a00103511",
+      "target_ref": "attack-pattern--39d580bb-454e-4070-8504-56206aff0aef",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9ae01ea8-1718-4284-8ca8-9691d45d148f",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c222271b-4d9b-4529-b216-3f7eef82884e",
+      "target_ref": "attack-pattern--39d580bb-454e-4070-8504-56206aff0aef",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9cb00fea-72e0-4736-a314-85d47895efe3",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--85b6d4aa-bceb-4ee9-868b-6e722d601b47",
+      "target_ref": "attack-pattern--d0224362-7457-4f81-80c0-2308ced06a67",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6cf088e2-65e1-471e-b44b-6382862e3da9",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--85b6d4aa-bceb-4ee9-868b-6e722d601b47",
+      "target_ref": "attack-pattern--39d580bb-454e-4070-8504-56206aff0aef",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7e2a9c14-3b85-4d6f-a1c8-9f0e2d4b6a37",
+      "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--3d7b1f0a-6c42-4a8e-9b5d-2f1c7e8a4d60",
+      "target_ref": "attack-pattern--feda27da-b294-41b3-9310-290e857c9689",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    }
+  ]
+}

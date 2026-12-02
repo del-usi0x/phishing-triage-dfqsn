@@ -1,0 +1,22 @@
+title: HTTP Access to Phishing Domain dfqsn.com (NRD, Cloudflare-fronted)
+id: 7a1c3e92-4b6d-4f1a-9c2e-8f3b5d7e1a24
+status: experimental
+description: >
+  Detects HTTP(S) access to dfqsn.com, a newly registered, Cloudflare-fronted
+  credential-harvesting domain delivering a Lidl/Sam's Club gift-card phishing lure.
+references:
+  - phishing-triage-dfqsn/README.md (triage report in this repository, sections 2 and 7)
+author: del-usi0x
+date: 2026-11-22
+tags:
+  - attack.initial_access
+  - attack.t1566.003
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-host|contains: 'dfqsn.com'
+  condition: selection
+falsepositives:
+  - Unlikely; the domain has no legitimate business use
+level: high
