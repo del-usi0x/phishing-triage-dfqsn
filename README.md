@@ -1,6 +1,6 @@
 # Phishing URL triage: dfqsn.com
 
-An unsolicited WhatsApp message delivered a link to `dfqsn.com`. WHOIS, DNS and urlscan,VirusTotal plus a look in an isolated VM on VPN, confirm a newly registered, Cloudflare-fronted credential-harvesting page posing as a "Lidl" like page with the theme of "Christmas gift cards" (check the evidences). The same kit swaps brand and language per visitor, so public urlscan scans show it as Sam's Club in German, which is alread suspect... English, Hebrew and Danish. The verdict is easy, so I actually don't have to dig that deep, but since I have some free time, let's check it out. The useful output is a blockable IOC set, detection rules that catch the wider campaign after the front domain rotates, and a takedown path. Even tho, the AI slopped banner posted on, an official commercial website is one of the firsts hints for you you should notice that it might be phishing.
+An unsolicited WhatsApp message delivered a link to `dfqsn.com`. WHOIS, DNS, urlscan and VirusTotal, plus a look in an isolated VM over VPN, confirm a newly registered, Cloudflare-fronted credential-harvesting page posing as a Lidl "Christmas gift card" offer (check the evidence). The same kit swaps brand and language per visitor, so public urlscan scans show it as Sam's Club in German, English, Hebrew and Danish, which is already suspect. The verdict is easy, so I don't actually have to dig that deep, but since I have some free time, let's check it out. The useful output is a blockable IOC set, detection rules that catch the wider campaign after the front domain rotates, and a takedown path. Even so, the AI-slopped banner posted on an official commercial website is one of the first hints you should notice that it might be phishing.
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@ An unsolicited WhatsApp message delivered a link to `dfqsn.com`. WHOIS, DNS and 
 | Classification | Phishing, credential harvesting |
 | Delivery | Unsolicited WhatsApp message |
 | Copied Brand | Lidl, and Sam's Club on urlscan |
-| ATT&CK | T1583.001, T1583.006, T1608.001, T1566.003, T1204.001, T1036, T1027, T1056 |
+| ATT&CK | T1598, T1583.001, T1583.006, T1608.005, T1566.003, T1204.001, T1036, T1027 |
 | Disposition | Block and report for takedown |
 
 Indicators in the text are defanged with `hxxps` and `[.]`. The values in `iocs/` and `detections/` are not, so they load into a SIEM or TIP and match without editing. Treat those as live: do not open or resolve them outside an isolated environment.
@@ -28,7 +28,7 @@ Indicators in the text are defanged with `hxxps` and `[.]`. The values in `iocs/
 
 An unsolicited WhatsApp link went to `dfqsn[.]com`, a newly registered domain serving a credential-harvesting page behind Cloudflare, registered through a Hong Kong registrar that turns up often in phishing. The lure runs a fake four-question survey, fake testimonials and social share buttons, and the kit serves a different brand and language to each visitor. No credentials were entered, nothing was downloaded, and the analysis host was not touched.
 
-Triage took about 15 minutes. Recommendation: block and report for takedown.
+Triage took about 15 minutes, enough for the verdict and the block decision. The infrastructure analysis, IOC set and detection rules below were done afterwards. Recommendation: block and report for takedown.
 
 ## 2. Indicators
 
@@ -47,9 +47,9 @@ Triage took about 15 minutes. Recommendation: block and report for takedown.
 | Name servers | `chuck[.]ns[.]cloudflare[.]com`, `lucy[.]ns[.]cloudflare[.]com` | Cloudflare shared. Do not block |
 | Registrar / abuse | West263 International Limited, `abuse@hkdns[.]hk`, `abuse.cloudflare[.]com` | For takedown |
 
-The machine-readable copies carry the second kit bundle `tools.v2.js`, the two extra edge IPs seen on urlscan, and the legitimate services the kit abuses.
+The machine-readable copies carry the second kit bundle `/static/js/utils/tools.v2.js` on the lure origin, the two extra edge IPs seen on urlscan, and the legitimate services the kit abuses.
 
-What not to block: the Cloudflare edge IPs and name servers are shared by a huge number of unrelated sites, so blocking them means you will get only false positives and does not stop the campaign. They stay `context_only`, alongside the services the kit only imitates or abuses: `cdn.jsdelivr.net`, `hm.baidu.com`, `t.me` and `wa.me`.
+What not to block: the Cloudflare edge IPs and name servers are shared by a huge number of unrelated sites, so blocking them causes false positives and does not stop the campaign. They stay `context_only`, alongside the services the kit only imitates or abuses: `cdn.jsdelivr.net`, `hm.baidu.com`, `t.me` and `wa.me`.
 
 ## 3. Target scanned flow
 
@@ -67,8 +67,9 @@ flowchart TD
 
 ## 4. Analysis
 
-Everything here is passive. The work ran in a Kali VM through a VPN, with a snapshot taken first and reverted after. Also before opening the link, check the passive scanners like VirusTotal or Cookiebot, very useful, but not in this case, because most of phishing sites has similar js functions for data collection, If you are on the start of these domain, you will find it out by yourself.
-**Domain and registrar.** WHOIS gives a creation date of 2026-09-27 on a less than a year term. Legitimate brands run multi-year domains. The registrar is West263 International Limited over `whois.hkdns.hk`, a low-cost Hong Kong registrar seen often in phishing and smishing, with the registrant privacy-redacted behind an implausible "Texas, US" province.
+Everything here is passive. The work ran in a Kali VM through a VPN, with a snapshot taken first and reverted after. Also, before opening the link, check passive scanners like VirusTotal or Cookiebot. They are very useful, but not in this case, because most phishing sites have similar JS functions for data collection. If you are just starting out with these domains, you will find this out by yourself.
+
+**Domain and registrar.** WHOIS gives a creation date of 2026-09-27 and an expiry of 2027-09-27, the minimum one-year term. Legitimate brands run multi-year domains. The registrar is West263 International Limited over `whois.hkdns.hk`, a low-cost Hong Kong registrar seen often in phishing and smishing, with the registrant privacy-redacted behind an implausible "Texas, US" province.
 
 **Hosting.** The domain resolves to Cloudflare edge IPs in `188.114.96.0/22` with Cloudflare name servers, and DNSSEC is unsigned. Cloudflare gives the attacker free TLS, a hidden origin and some takedown resistance.
 
@@ -85,14 +86,14 @@ Everything here is passive. The work ran in a Kali VM through a VPN, with a snap
 The point is to move from one link to the wider campaign and the attacker's real collection point. Capture the source without running it and look for where credentials go:
 
 ```bash
-curl -sSIL --max-time 15 "<URL>"             
-curl -s   --max-time 15 "<URL>" -o page.html 
+curl -sSIL --max-time 15 "<URL>"
+curl -s --max-time 15 "<URL>" -o page.html
 grep -Eio 'action="[^"]+"|https?://[^"'\'' ]+|@[A-Za-z0-9_]+bot|[A-Za-z0-9_]+\.php' page.html
 ```
 
 The credential POST is built at runtime inside the js bundles with `fetch(r.href, …)`, so no literal exfil URL appears in the source. The loader pulls its kit from `cdn[.]jsdelivr[.]me/static/js/xmas.js`, a typosquat of `cdn.jsdelivr.net` that masquerades as a trusted CDN. Other attacker-hosted assets are `cdnwix[.]com` for the brand image and `img[.]tanmi[.]net` for a tracking gif. Collection runs through a beacon to `app[.]clickpoint[.]top/hm.gif` that mimics Baidu's `hm.gif`. The Baidu analytics, the Hong Kong registrar and the `.top`/`.me` hosts point softly toward a Chinese-origin kit.
 
-The literal exifl endpoint could not be recovered. The POST fires only on form submission, which a passive sandbox NEVER does, and the target is assembled at runtime, so pinning it down would need authenticated dynamic analysis in a malware sandbox. That is outside passive triage.
+The literal exfil endpoint could not be recovered. The POST fires only on form submission, which a passive sandbox NEVER does, and the target is assembled at runtime, so pinning it down would need authenticated dynamic analysis in a malware sandbox. That is outside passive triage.
 
 Pivots scoped but not run: passive DNS for an origin IP that resolved before Cloudflare, Certificate Transparency for sibling domains, and favicon or content correlation on Censys or Shodan to find the origin.
 
@@ -100,14 +101,14 @@ Pivots scoped but not run: passive DNS for an origin IP that resolved before Clo
 
 | Tactic | Technique | ID |
 |---|---|---|
+| Reconnaissance | Phishing for Information | T1598 |
 | Resource Development | Acquire Infrastructure: Domains | T1583.001 |
 | Resource Development | Acquire Infrastructure: Web Services | T1583.006 |
-| Resource Development | Stage Capabilities: Upload Malware | T1608.001 |
+| Resource Development | Stage Capabilities: Link Target | T1608.005 |
 | Initial Access | Phishing: Spearphishing via Service | T1566.003 |
 | Execution | User Execution: Malicious Link | T1204.001 |
 | Defense Evasion | Masquerading, typosquat CDN | T1036 |
 | Defense Evasion | Obfuscated, runtime-built exfil URL | T1027 |
-| Credential Access | Input Capture | T1056 |
 
 ## 7. Detection rules
 
@@ -117,7 +118,7 @@ Match values in the rules are left live so they deploy as is. The same files are
 
 ```yaml
 title: HTTP Access to Phishing Domain dfqsn.com (NRD, Cloudflare-fronted)
-id: 7a1c3e92-4b6d-4f1a-9c2e-8f3b5d7e1a24
+id: 9023d14e-c818-43cf-97e3-2fed138b1d14
 status: experimental
 description: >
   Detects HTTP(S) access to dfqsn.com, a newly registered, Cloudflare-fronted
@@ -133,7 +134,7 @@ logsource:
   category: proxy
 detection:
   selection:
-    cs-host|contains: 'dfqsn.com'
+    cs-host|endswith: 'dfqsn.com'
   condition: selection
 falsepositives:
   - Unlikely; the domain has no legitimate business use
@@ -144,7 +145,7 @@ level: high
 
 ```yaml
 title: DNS Query for Phishing Domain dfqsn.com
-id: b2f4d6a8-1c3e-4a5b-9d7f-2e4c6a8b0d1f
+id: 80cf9e55-f30a-4a77-87f6-2aed6000ff8c
 status: experimental
 description: >
   Detects DNS resolution of dfqsn.com (Sysmon Event ID 22). Catches endpoints that
@@ -161,7 +162,7 @@ logsource:
   category: dns_query
 detection:
   selection:
-    QueryName|contains: 'dfqsn.com'
+    QueryName|endswith: 'dfqsn.com'
   condition: selection
 falsepositives:
   - Unlikely; the domain has no legitimate business use
@@ -172,7 +173,7 @@ level: high
 
 ```yaml
 title: Phishing Kit Infrastructure - Typosquat CDN and Beacon (jsdelivr.me / clickpoint.top)
-id: c4d8e2f0-5a9b-4e6c-8d1f-3b7a2c9e0f4d
+id: 72e32841-25c1-4af1-a9e1-63df23cce5c1
 status: experimental
 description: >
   Campaign-level detection for shared infrastructure behind the dfqsn.com Lidl/Sam's Club
@@ -183,7 +184,7 @@ author: del-usi0x
 date: 2026-11-22
 tags:
   - attack.resource_development
-  - attack.t1608.001
+  - attack.t1608.005
   - attack.defense_evasion
   - attack.t1036
 logsource:
@@ -191,11 +192,11 @@ logsource:
   category: dns_query
 detection:
   campaign_infra:
-    QueryName|contains:
-      - 'cdn.jsdelivr.me'     
-      - 'app.clickpoint.top' 
-      - 'cdnwix.com'      
-      - 'img.tanmi.net'     
+    QueryName|endswith:
+      - 'cdn.jsdelivr.me'
+      - 'app.clickpoint.top'
+      - 'cdnwix.com'
+      - 'img.tanmi.net'
   condition: campaign_infra
 falsepositives:
   - Unlikely; the matched hosts are campaign infrastructure. The typosquat 'cdn.jsdelivr.me' does not match the legitimate 'cdn.jsdelivr.net'.
@@ -204,13 +205,13 @@ level: high
 
 ## 8. Impact
 
-I guess there is no impact (at least for me). No credentials submitted, nothing downloaded, no code run, host not compromised. The analysis ran through a VPN in an isolated VM with a snapshot that was reverted, so nothing personal were exposed.  
+I guess there is no impact (at least for me). No credentials submitted, nothing downloaded, no code run, host not compromised. The analysis ran through a VPN in an isolated VM with a snapshot that was reverted, so no personal data was exposed.
 
 ## 9. Containment and reporting
 
-That is the first rule of any suspicious sites that you notice, hosted via Cloudflare platform, Block `dfqsn[.]com`, and the exfil endpoint once known, at the mail gateway, web proxy, DNS filter and EDR, and also deploy the Sigma rules, not necesary for research purposes, epsecially for such cases, but you never know, it's better to be safe than sorry, so it is strongly recommended. Hand off to IR to sweep logs for prior access and reset any submitted credentials, and to threat intel to track the kit. Notify the impersonated brand if it is possible.
+Block `dfqsn[.]com`, and the exfil endpoint once known, at the mail gateway, web proxy, DNS filter and EDR, and deploy the Sigma rules. This is not necessary for research purposes, especially for such cases. Hand off to IR to sweep logs for prior access and reset any submitted credentials, and to threat intel to track the kit. Notify the impersonated brand if possible.
 
-Takedown status as of 2026-11-22: reported to Cloudflare abuse (phishing, brand Lidl). Also Google Safe Browsing, the registrar at `abuse@hkdns[.]hk`, and PhishTank/URLhaus are pending.
+Takedown status as of 2026-11-22: reported to Cloudflare abuse (phishing, brand Lidl). Reports to Google Safe Browsing, the registrar at `abuse@hkdns[.]hk`, and PhishTank/URLhaus are pending.
 
 ## 10. Using the IOCs
 
@@ -256,7 +257,8 @@ $ dig dfqsn.com A +short
 
 - MITRE ATT&CK T1566.003: <https://attack.mitre.org/techniques/T1566/003/>
 - MITRE ATT&CK T1036: <https://attack.mitre.org/techniques/T1036/>
-- MITRE ATT&CK T1608.001: <https://attack.mitre.org/techniques/T1608/001/>
+- MITRE ATT&CK T1598: <https://attack.mitre.org/techniques/T1598/>
+- MITRE ATT&CK T1608.005: <https://attack.mitre.org/techniques/T1608/005/>
 - Sigma: <https://github.com/SigmaHQ/sigma>
 - CERT-RO / DNSC: <https://www.dnsc.ro/>
 

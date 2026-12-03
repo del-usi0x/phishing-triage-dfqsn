@@ -1,5 +1,5 @@
 title: Phishing Kit Infrastructure - Typosquat CDN and Beacon (jsdelivr.me / clickpoint.top)
-id: c4d8e2f0-5a9b-4e6c-8d1f-3b7a2c9e0f4d
+id: 72e32841-25c1-4af1-a9e1-63df23cce5c1
 status: experimental
 description: >
   Campaign-level detection for shared infrastructure behind the dfqsn.com Lidl/Sam's Club
@@ -10,7 +10,7 @@ author: del-usi0x
 date: 2026-11-22
 tags:
   - attack.resource_development
-  - attack.t1608.001
+  - attack.t1608.005
   - attack.defense_evasion
   - attack.t1036
 logsource:
@@ -18,11 +18,11 @@ logsource:
   category: dns_query
 detection:
   campaign_infra:
-    QueryName|contains:
-      - 'cdn.jsdelivr.me'      
-      - 'app.clickpoint.top'  
-      - 'cdnwix.com'      
-      - 'img.tanmi.net'  
+    QueryName|endswith:
+      - 'cdn.jsdelivr.me'
+      - 'app.clickpoint.top'
+      - 'cdnwix.com'
+      - 'img.tanmi.net'
   condition: campaign_infra
 falsepositives:
   - Unlikely; the matched hosts are campaign infrastructure. The typosquat 'cdn.jsdelivr.me' does not match the legitimate 'cdn.jsdelivr.net'.

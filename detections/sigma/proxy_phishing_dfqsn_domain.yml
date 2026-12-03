@@ -1,5 +1,5 @@
 title: HTTP Access to Phishing Domain dfqsn.com (NRD, Cloudflare-fronted)
-id: 7a1c3e92-4b6d-4f1a-9c2e-8f3b5d7e1a24
+id: 9023d14e-c818-43cf-97e3-2fed138b1d14
 status: experimental
 description: >
   Detects HTTP(S) access to dfqsn.com, a newly registered, Cloudflare-fronted
@@ -15,7 +15,7 @@ logsource:
   category: proxy
 detection:
   selection:
-    cs-host|contains: 'dfqsn.com'
+    cs-host|endswith: 'dfqsn.com'
   condition: selection
 falsepositives:
   - Unlikely; the domain has no legitimate business use

@@ -1,5 +1,5 @@
 title: DNS Query for Phishing Domain dfqsn.com
-id: b2f4d6a8-1c3e-4a5b-9d7f-2e4c6a8b0d1f
+id: 80cf9e55-f30a-4a77-87f6-2aed6000ff8c
 status: experimental
 description: >
   Detects DNS resolution of dfqsn.com (Sysmon Event ID 22). Catches endpoints that
@@ -16,7 +16,7 @@ logsource:
   category: dns_query
 detection:
   selection:
-    QueryName|contains: 'dfqsn.com'
+    QueryName|endswith: 'dfqsn.com'
   condition: selection
 falsepositives:
   - Unlikely; the domain has no legitimate business use

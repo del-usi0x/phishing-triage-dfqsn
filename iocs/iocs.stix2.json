@@ -366,7 +366,7 @@
       "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
       "created": "2026-12-01T00:00:00.000Z",
       "modified": "2026-12-01T00:00:00.000Z",
-      "name": "Stage Capabilities: Upload Malware",
+      "name": "Stage Capabilities: Link Target",
       "description": "Observed in this campaign: Phishing-kit loader module xmas.js staged on the typosquat CDN cdn.jsdelivr.me.",
       "kill_chain_phases": [
         {
@@ -377,8 +377,8 @@
       "external_references": [
         {
           "source_name": "mitre-attack",
-          "external_id": "T1608.001",
-          "url": "https://attack.mitre.org/techniques/T1608/001/"
+          "external_id": "T1608.005",
+          "url": "https://attack.mitre.org/techniques/T1608/005/"
         }
       ],
       "object_marking_refs": [
@@ -496,19 +496,19 @@
       "created_by_ref": "identity--3e43ba3c-1b08-423b-b2fc-2c186ce374a2",
       "created": "2026-12-01T00:00:00.000Z",
       "modified": "2026-12-01T00:00:00.000Z",
-      "name": "Input Capture",
-      "description": "Observed in this campaign: Credential-harvesting data-collection step rendered by the kit's Vue.js SPA.",
+      "name": "Phishing for Information",
+      "description": "Observed in this campaign: Spoofed Lidl/Sam's Club page elicits victim credentials through a fake survey and a data-collection step rendered by the kit's Vue.js SPA.",
       "kill_chain_phases": [
         {
           "kill_chain_name": "mitre-attack",
-          "phase_name": "credential-access"
+          "phase_name": "reconnaissance"
         }
       ],
       "external_references": [
         {
           "source_name": "mitre-attack",
-          "external_id": "T1056",
-          "url": "https://attack.mitre.org/techniques/T1056/"
+          "external_id": "T1598",
+          "url": "https://attack.mitre.org/techniques/T1598/"
         }
       ],
       "object_marking_refs": [
