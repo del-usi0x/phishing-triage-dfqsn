@@ -5,7 +5,7 @@ An unsolicited WhatsApp message delivered a link to `dfqsn.com`. WHOIS, DNS, url
 | | |
 |---|---|
 | Analyst | del-usi0x |
-| Timestamp| 2026-11-22 15:50 UTC|
+| Timestamp | 2026-11-22 15:50 UTC |
 | Classification | Phishing, credential harvesting |
 | Delivery | Unsolicited WhatsApp message |
 | Copied Brand | Lidl, and Sam's Club on urlscan |
